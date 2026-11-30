@@ -49,17 +49,39 @@
     }
   }
 
+  const toMin = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
+  const toHHMM = (n) => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
+
+  // times a meal would normally run on a day window, used to draw a taken day
+  function gridTimes(win, meal) {
+    const out = [];
+    const last = toMin(meal.latest_start), end = toMin(win.end);
+    for (let t = Math.max(toMin(win.start), toMin(meal.earliest)); t <= last && t + meal.minutes <= end; t += 30) out.push(toHHMM(t));
+    return out;
+  }
+
   function renderDays() {
     const box = $('days');
     box.replaceChildren();
-    for (const day of state.config.days) {
-      const slots = state.slots.filter((s) => s.meal === state.meal && s.date === day.date);
+    const taken = (state.config.unavailable_days || []).map((d) => ({ ...d, taken: true }));
+    const days = [...state.config.days, ...taken].sort((a, b) => a.date.localeCompare(b.date));
+    for (const day of days) {
       const chips = el('div', { class: 'nb-chips' });
+      if (day.taken) {
+        const times = gridTimes(day, state.config.meals[state.meal]);
+        for (const t of times) {
+          chips.append(el('span', { class: 'nb-chip nb-chip--taken', 'aria-label': `${t} taken` }, t));
+        }
+        box.append(el('div', { class: 'nb-day nb-day--taken' },
+          el('h3', {}, fmtDay(day.date), el('span', { class: 'nb-badge' }, 'Fully booked')), chips));
+        continue;
+      }
+      const slots = state.slots.filter((s) => s.meal === state.meal && s.date === day.date);
       for (const s of slots) {
         const chip = el('button', { type: 'button', class: 'nb-chip', 'aria-pressed': 'false' }, s.start);
         chip.addEventListener('click', () => {
           state.slot = s; state.restaurant = null;
-          box.querySelectorAll('.nb-chip').forEach((c) => c.setAttribute('aria-pressed', 'false'));
+          box.querySelectorAll('button.nb-chip').forEach((c) => c.setAttribute('aria-pressed', 'false'));
           chip.setAttribute('aria-pressed', 'true');
           renderPlaces(); show('step-place', true); show('step-you', false);
           $('step-place').scrollIntoView({ behavior: 'smooth', block: 'start' });

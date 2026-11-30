@@ -94,3 +94,21 @@
   .nb-form { grid-template-columns: 1fr; padding: 1.4rem; }
   .navbar .nav-links { display: none; }
 }
+
+/* a day that is already taken: every time crossed out */
+.nb-chip--taken {
+  position: relative; cursor: not-allowed; color: #b3a99c;
+  background: #f1ebe3; border-color: #e6ddd1; text-decoration: line-through;
+}
+.nb-chip--taken::before, .nb-chip--taken::after {
+  content: ""; position: absolute; left: 22%; right: 22%; top: 50%;
+  border-top: 1.5px solid #c46a5a; opacity: 0.75;
+}
+.nb-chip--taken::before { transform: rotate(28deg); }
+.nb-chip--taken::after { transform: rotate(-28deg); }
+.nb-chip--taken:hover { border-color: #e6ddd1; }
+.nb-day--taken h3 { color: #8a7f72; display: flex; align-items: center; gap: 0.6rem; }
+.nb-badge {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  color: #a5503f; background: #f6e1dc; padding: 0.2rem 0.55rem; border-radius: 999px;
+}
