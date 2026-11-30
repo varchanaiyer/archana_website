@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meet at NeurIPS Paris | Archana Vaidheeswaran</title>
+  <meta name="description" content="Book coffee, lunch or dinner with Archana near the Palais des Congrès during NeurIPS Paris." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=recoleta@400,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="neurips.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-links">
+      <a href="../index.html#home">Home</a>
+      <a href="../papers/">Papers</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../speaking/">Speaking</a>
+      <a href="../courses/">Courses</a>
+      <a href="../blog/">Blog</a>
+    </div>
+    <a href="../index.html#contact" class="nav-cta">Get in Touch</a>
+  </nav>
+
+  <main class="nb">
+    <header class="nb-head">
+      <span class="nb-eyebrow">NeurIPS Paris &middot; 9 to 11 December</span>
+      <h1>Let's meet near the Palais des Congrès</h1>
+      <p class="nb-intro">Pick coffee, lunch or dinner, a time, and a place within a few minutes' walk of the venue. I'll reserve the table and send the calendar invite to both of us.</p>
+    </header>
+
+    <section class="nb-step" id="step-meal">
+      <h2><span class="nb-num">1</span> What would you like?</h2>
+      <div class="nb-meals" id="meals"></div>
+    </section>
+
+    <section class="nb-step" id="step-time" hidden>
+      <h2><span class="nb-num">2</span> Pick a time <small>(Paris time)</small></h2>
+      <div id="days"></div>
+    </section>
+
+    <section class="nb-step" id="step-place" hidden>
+      <h2><span class="nb-num">3</span> Pick a place</h2>
+      <div class="nb-places" id="places"></div>
+    </section>
+
+    <section class="nb-step" id="step-you" hidden>
+      <h2><span class="nb-num">4</span> About you</h2>
+      <form id="form" class="nb-form" novalidate>
+        <div class="nb-summary" id="summary"></div>
+        <label>Your name<input name="name" required autocomplete="name" /></label>
+        <label>Email for the invite<input name="email" type="email" required autocomplete="email" /></label>
+        <label>Organisation <span>(optional)</span><input name="org" autocomplete="organization" /></label>
+        <label>Number of people, including me
+          <select name="party"><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+        </label>
+        <label class="nb-wide">What would you like to talk about? <span>(optional)</span><textarea name="topic" rows="3"></textarea></label>
+        <input name="website" class="nb-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p class="nb-error" id="error" role="alert"></p>
+        <button type="submit" class="nb-submit" id="submit">Book it</button>
+      </form>
+    </section>
+
+    <section class="nb-step nb-done" id="done" hidden>
+      <h2>You're booked</h2>
+      <p id="done-text"></p>
+      <p class="nb-muted">The calendar invite is on its way to your inbox. To change or cancel, just reply to it.</p>
+      <button class="nb-link" id="again" type="button">Book another meeting</button>
+    </section>
+
+    <p class="nb-status" id="status">Loading available times...</p>
+  </main>
+
+  <script src="neurips.js"></script>
+</body>
+</html>
