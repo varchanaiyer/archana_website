@@ -113,39 +113,50 @@
   color: #a5503f; background: #f6e1dc; padding: 0.2rem 0.55rem; border-radius: 999px;
 }
 
-/* Luma event card */
-.nb-event {
-  margin-top: 2.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
-  background: var(--color-blue); border-radius: var(--radius-sm); padding: 1.5rem 1.75rem;
-}
-.nb-event h2 { font-size: 1.5rem; margin: 0.35rem 0 0.25rem; }
-.nb-event-when { font-family: var(--font-ui); font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem; }
-.nb-event p:last-child { font-size: 0.95rem; line-height: 1.6; color: #4f5a60; max-width: 560px; }
-.nb-event-cta {
-  flex-shrink: 0; font-family: var(--font-ui); font-weight: 600; font-size: 0.9rem;
-  padding: 0.8rem 1.3rem; border-radius: 8px; background: var(--color-dark); color: #fff; transition: opacity 0.2s;
-}
-.nb-event-cta:hover { opacity: 0.85; }
-@media (max-width: 760px) { .nb-event { flex-direction: column; align-items: flex-start; } }
 
-/* About me + NeurIPS papers */
-.nb-about {
-  margin-top: 2.5rem; display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem;
-  background: #fff; border-radius: var(--radius-sm); padding: 1.75rem;
+/* intro links */
+.nb-intro a { text-decoration: underline; text-underline-offset: 2px; color: var(--color-dark); }
+
+/* Papers: academic publication list */
+.nb-papers { margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid #e2d9cd; }
+.nb-papers h2, .nb-section-title { font-size: 1.6rem; margin-bottom: 1.4rem; }
+.nb-section-title { margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid #e2d9cd; }
+.nb-section-title + .nb-step { margin-top: 0; }
+.nb-pubs { list-style: none; counter-reset: pub; padding: 0; margin: 0; display: grid; gap: 1.35rem; }
+.nb-pubs li { counter-increment: pub; position: relative; padding-left: 2.6rem; }
+.nb-pubs li::before {
+  content: "[" counter(pub) "]"; position: absolute; left: 0; top: 0.15rem;
+  font-family: var(--font-ui); font-size: 0.85rem; color: #8a7f72;
 }
-.nb-about h2 { font-size: 1.5rem; margin: 0.35rem 0 0.75rem; }
-.nb-about p { font-size: 0.95rem; line-height: 1.65; color: #555; margin-bottom: 0.75rem; }
-.nb-about a { text-decoration: underline; text-underline-offset: 2px; }
-.nb-about-papers h3 { font-family: var(--font-ui); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #8a7f72; margin-bottom: 0.9rem; }
-.nb-about-papers ul { list-style: none; padding: 0; margin: 0 0 0.75rem; display: grid; gap: 0.9rem; }
-.nb-about-papers li { border-left: 3px solid var(--color-purple); padding-left: 0.85rem; }
-.nb-about-papers li a { font-family: var(--font-serif); font-size: 1.05rem; line-height: 1.35; color: var(--color-dark); text-decoration: none; }
-.nb-about-papers li a:hover { text-decoration: underline; }
-.nb-about-papers li span { display: block; font-family: var(--font-ui); font-size: 0.8rem; color: #8a7f72; margin-top: 0.25rem; }
-.nb-about-note { font-size: 0.88rem !important; color: #6a645c !important; }
-@media (max-width: 760px) { .nb-about { grid-template-columns: 1fr; padding: 1.4rem; } }
-.nb-prism { margin-top: 1rem; background: var(--color-purple); border-radius: 12px; padding: 1rem 1.1rem; }
-.nb-prism p { color: #3f3a46 !important; margin-bottom: 0.5rem !important; }
-.nb-prism strong { color: var(--color-dark); }
-.nb-prism .nb-prism-link { font-family: var(--font-ui); font-size: 0.85rem; font-weight: 600; text-decoration: none; color: var(--color-dark); }
-.nb-prism .nb-prism-link:hover { text-decoration: underline; }
+.nb-pub-title { display: block; font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.35; color: var(--color-dark); }
+.nb-pub-title:hover { text-decoration: underline; }
+.nb-pub-venue { display: block; font-style: italic; font-size: 0.95rem; color: #6a645c; margin-top: 0.3rem; }
+.nb-pub-links { display: block; margin-top: 0.3rem; font-family: var(--font-ui); font-size: 0.8rem; }
+.nb-pub-links a { color: #7a5aa6; text-decoration: none; }
+.nb-pub-links a::before { content: "["; color: #8a7f72; }
+.nb-pub-links a::after { content: "]"; color: #8a7f72; }
+.nb-pub-links a:hover { text-decoration: underline; }
+.nb-pubs-note { margin-top: 1.5rem; font-size: 0.92rem; color: #6a645c; line-height: 1.6; }
+.nb-pubs-note a, .nb-prism-line a { text-decoration: underline; text-underline-offset: 2px; color: var(--color-dark); }
+.nb-prism-line { margin-top: 1rem; font-size: 0.95rem; line-height: 1.6; color: #555; border-left: 3px solid var(--color-purple); padding-left: 0.9rem; }
+
+/* Dinner: small card at the bottom */
+.nb-dinner {
+  margin-top: 4rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem;
+  background: var(--color-blue); border-radius: 12px; padding: 1rem 1.25rem;
+}
+.nb-dinner p { font-size: 0.9rem; line-height: 1.55; color: #4f5a60; max-width: 640px; }
+.nb-dinner strong { color: var(--color-dark); }
+.nb-dinner a { flex-shrink: 0; font-family: var(--font-ui); font-size: 0.82rem; font-weight: 600; color: var(--color-dark); text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 760px) { .nb-dinner { flex-direction: column; align-items: flex-start; } .nb-pubs li { padding-left: 2.2rem; } }
+
+/* header with photo */
+.nb-head { display: grid; grid-template-columns: 1fr 220px; gap: 2.5rem; align-items: center; }
+.nb-head-photo {
+  width: 220px; height: 270px; object-fit: cover; object-position: 50% 25%;
+  border-radius: 20px; box-shadow: 0 10px 30px rgba(60, 40, 20, 0.12);
+}
+@media (max-width: 760px) {
+  .nb-head { grid-template-columns: 1fr; gap: 1.5rem; }
+  .nb-head-photo { order: -1; width: 120px; height: 120px; border-radius: 50%; object-position: 50% 22%; }
+}
