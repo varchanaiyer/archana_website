@@ -144,3 +144,8 @@
 .nb-about-papers li span { display: block; font-family: var(--font-ui); font-size: 0.8rem; color: #8a7f72; margin-top: 0.25rem; }
 .nb-about-note { font-size: 0.88rem !important; color: #6a645c !important; }
 @media (max-width: 760px) { .nb-about { grid-template-columns: 1fr; padding: 1.4rem; } }
+.nb-prism { margin-top: 1rem; background: var(--color-purple); border-radius: 12px; padding: 1rem 1.1rem; }
+.nb-prism p { color: #3f3a46 !important; margin-bottom: 0.5rem !important; }
+.nb-prism strong { color: var(--color-dark); }
+.nb-prism .nb-prism-link { font-family: var(--font-ui); font-size: 0.85rem; font-weight: 600; text-decoration: none; color: var(--color-dark); }
+.nb-prism .nb-prism-link:hover { text-decoration: underline; }
